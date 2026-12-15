@@ -80,7 +80,7 @@ section{padding:52px 0 8px}
 .sec-note{color:var(--sub);font-size:.88rem;margin:0 0 22px}
 
 /* ---------- 作品カード ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;align-items:start}
 .work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
 overflow:hidden;display:flex;flex-direction:column}
 .cover{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;
@@ -105,10 +105,9 @@ border-radius:999px;padding:4px 12px;color:#1a0b12;background:var(--gold)}
 .badge.off{background:var(--gold)}
 .img-tag{position:absolute;top:12px;right:12px;z-index:2;background:rgba(13,10,20,.72);color:#fff;
 border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700}
-.work-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .work h3{margin:0;font-size:1rem;line-height:1.45}
-.meta{color:var(--sub);font-size:.82rem;display:flex;gap:10px;flex-wrap:wrap}
-.price{margin-top:auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price .now{font-size:1.35rem;font-weight:900;color:var(--gold)}
 .price .was{color:var(--sub);text-decoration:line-through;font-size:.9rem}
 .price .off-rate{color:var(--pink2);font-weight:800}
@@ -268,7 +267,7 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 <section id="sale">
 <div class="wrap">
 <div class="sec-head"><span class="en">ON SALE</span><h2>セール中の作品</h2></div>
-<p class="sec-note">各ストアで割引が確認できた作品です。作品カード・タイトル・ボタンを押すと、サークル一覧ではなくその作品だけの商品ページへ飛びます。セール期間・割引率はストアごとに異なり、予告なく終了する場合があります（終了日が確認できた作品はカードに明記しています）。購入前に必ず商品ページで最新価格をご確認ください。DLsite・デジケットの作品も、サークル一覧ではなくその作品だけの商品ページへ飛びます。カード上部がトップ画像、その下の小さい写真がサンプル写真です（FANZAの実画像を使い、FANZAで確認できなかった作品はDLsiteの実画像を使っています）。サムネイルを押すと画像が切り替わり、「サンプルを拡大」で大きく見られます。</p>
+<p class="sec-note">各ストアで割引が確認できた作品です。作品カード・タイトル・ボタンを押すと、サークル一覧ではなくその作品だけの商品ページへ飛びます。セール期間・割引率はストアごとに異なり、予告なく終了する場合があります。購入前に必ず商品ページで最新価格をご確認ください。DLsite・デジケットの作品も、サークル一覧ではなくその作品だけの商品ページへ飛びます。カード上部がトップ画像、その下の小さい写真がサンプル写真です（FANZAの実画像を使い、FANZAで確認できなかった作品はDLsiteの実画像を使っています）。サムネイルを押すと画像が切り替わり、「サンプルを拡大」で大きく見られます。</p>
 <div class="filters" id="sale-filters" role="group" aria-label="割引率で絞り込み">
 <button data-filter="all" aria-pressed="true">すべて</button>
 <button data-filter="50" aria-pressed="false">50%OFF</button>
@@ -563,7 +562,7 @@ if (lm) return lm[1];
 return FANZA_IMG_IDS[w.title] || null;
 }
 var GALLERIES = [];
-function workCard(side, w, badgeHtml, metaHtml, priceHtml){
+function workCard(side, w, badgeHtml, priceHtml){
 var short = w.title.replace("のアレやコレ","");
 /* img未設定の作品は、その名義のイメージ画像を代替表示します（実際の表紙はimgで差し替え可能） */
 var fid = fanzaImgId(w);
@@ -608,7 +607,6 @@ var cover = '<div class="cover has-img' + ((fid || dlid) ? " real" : "") + '">' 
 + '<button data-zoom-gallery="'+gid+'">大きく見る</button></div>';
 return '<article class="work">' + cover
 + '<div class="work-body"><h3><a href="'+w.url+'" target="_blank" rel="noopener">'+w.title+'</a></h3>'
-+ '<div class="meta">'+metaHtml+'</div>'
 + '<div class="price">'+priceHtml+'</div>'
 + productButton(w)
 + '</div></article>';
@@ -631,7 +629,6 @@ var price = '<span class="now">'+yen(w.price)+'</span>'
 + '<span class="off-rate">'+w.off+'%OFF</span>';
 return workCard(side, w,
 '<span class="badge off">'+w.off+'% OFF</span>',
-'<span>CG集</span><span>'+w.store+'でセール中</span>' + (w.saleUntil? '<span>セールは'+w.saleUntil+'まで</span>': ""),
 price);
 }).join("") || '<p style="color:var(--sub)">この割引率の作品は現在掲載がありません。各ストアで最新セールをご確認ください。</p>';
 }
@@ -646,12 +643,9 @@ heroImg.src = side.heroImg; heroImg.alt = side.heroAlt;
 document.getElementById("new-title").textContent = side.newTitle + "（" + side.label + "）";
 document.getElementById("new-note").textContent = side.newNote;
 document.getElementById("new-grid").innerHTML = side.newWorks.map(function(w){
-var meta = (w.kind? '<span>'+w.kind+'</span>': "")
-+ (w.date? '<span>'+w.date+' 発売</span>': "")
-+ (w.store? '<span>'+w.store+'</span>': "");
 var price = w.price? '<span class="now">'+yen(w.price)+'</span>'
 : '<span class="now" style="font-size:1rem">価格は商品ページで確認</span>';
-return workCard(side, w, '<span class="badge new">NEW</span>', meta, price);
+return workCard(side, w, '<span class="badge new">NEW</span>', price);
 }).join("");
 renderSale();
 document.getElementById("stores-title").textContent =
