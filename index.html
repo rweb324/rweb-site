@@ -102,6 +102,7 @@ padding:16px;position:relative;color:#fff;overflow:hidden}
 .work h3 a{text-decoration:none}
 .work h3 a:hover{color:var(--pink2);text-decoration:underline}
 .cover.has-img .cover-text{position:absolute;left:14px;right:76px;bottom:12px;z-index:2}
+.cover.real .cover-text{display:none}
 .cover .series{font-size:.72rem;font-weight:800;letter-spacing:.2em;opacity:.85}
 .cover .ctitle{font-size:1.18rem;font-weight:900;line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .cover .zoom{position:absolute;right:10px;bottom:10px;background:rgba(13,10,20,.72);color:#fff;
@@ -127,7 +128,7 @@ display:inline-flex;align-items:center;justify-content:center}
 .store-btns a.main{background:linear-gradient(90deg,var(--pink),var(--violet));border:none;color:#fff}
 .store-note{color:var(--gold);font-size:.8rem;font-weight:700}
 /* FANZA風：トップ画像＋サンプル写真 */
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px 0}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px 0}
 .thumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--card2);min-height:0;aspect-ratio:1}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb[aria-pressed="true"]{border-color:var(--pink)}
@@ -170,7 +171,7 @@ footer .wrap{display:grid;gap:8px}
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,3,10,.94);
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 #lightbox[hidden]{display:none}
-#lightbox img{width:min(94vw,560px);height:min(72vh,700px);object-fit:cover;border-radius:16px}
+#lightbox img{width:min(94vw,560px);height:min(72vh,700px);object-fit:contain;border-radius:16px}
 #lightbox figcaption{color:var(--sub);font-size:.9rem;text-align:center}
 #lightbox .close{background:var(--card2);color:var(--ink);border:1px solid var(--line);
 border-radius:999px;padding:10px 26px;font-weight:700}
@@ -257,7 +258,7 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 <section id="sale">
 <div class="wrap">
 <div class="sec-head"><span class="en">ON SALE</span><h2>セール中の作品</h2></div>
-<p class="sec-note">各ストアで割引が確認できた作品です。作品カード・タイトル・ボタンを押すと、サークル一覧ではなくその作品だけの商品ページへ飛びます。セール期間・割引率はストアごとに異なり、予告なく終了する場合があります。購入前に必ず商品ページで最新価格をご確認ください。DLsite・デジケットの作品も、サークル一覧ではなくその作品だけの商品ページへ飛びます。カード上部がトップ画像、その下の小さい写真がサンプル写真です（現在はイメージ表示で、実際の表紙・サンプルは各商品ページで確認できます）。サムネイルを押すとトップ画像が切り替わり、「サンプルを拡大」で大きく見られます。</p>
+<p class="sec-note">各ストアで割引が確認できた作品です。作品カード・タイトル・ボタンを押すと、サークル一覧ではなくその作品だけの商品ページへ飛びます。セール期間・割引率はストアごとに異なり、予告なく終了する場合があります。購入前に必ず商品ページで最新価格をご確認ください。DLsite・デジケットの作品も、サークル一覧ではなくその作品だけの商品ページへ飛びます。カード上部がFANZAのトップ画像、その下の小さい写真がFANZAのサンプル写真です（一部、FANZAの作品IDを確認できなかった作品はイメージ表示です）。サムネイルを押すと画像が切り替わり、「サンプルを拡大」で大きく見られます。</p>
 <div class="filters" id="sale-filters" role="group" aria-label="割引率で絞り込み">
 <button data-filter="all" aria-pressed="true">すべて</button>
 <button data-filter="50" aria-pressed="false">50%OFF</button>
@@ -329,10 +330,13 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 作品名・価格・割引率は 2026年12月14日に各ストアの公開情報で
 確認できたものだけを載せています。同名の作品でも、名義・ストアごとに
 商品ページと価格が異なる場合があります。
-作品に実際の表紙画像を表示したいときは、画像ファイルを
-assets/ フォルダに入れて、その作品に
-img:"assets/ファイル名.jpg"
-を追加してください（sample:true を外すと「イメージ」表示が消えます）。
+トップ画像・サンプル写真はFANZA同人の実画像で、FANZA CDNから直接読み込みます
+（https://doujin-assets.dmm.co.jp/digital/cg/{作品ID}/{作品ID}pl.jpg と
+{作品ID}jp-001〜004.jpg）。単一HTMLとして書き出しても表示できます。
+FANZAの商品ページURLを持つ作品は自動でその画像を使います。
+DLsite・デジケットのカードで同名作品がFANZAにもあるものは、
+下の FANZA_IMG_IDS で作品名からFANZAの作品IDを引いています。
+IDを確認できていない作品だけ、イメージ画像のままです。
 ============================================================ */
 function fanza(cid){ return "https://www.dmm.co.jp/dc/doujin/-/detail/=/cid=" + cid + "/";}
 function digiket(itm){ return "https://www.digiket.com/work/show/_data/ID=" + itm + "/";}
@@ -483,20 +487,46 @@ var label = (w.store || "").replace(/（.*?）/,"");
 return '<div class="store-btns"><a class="main" href="'+w.url+'" target="_blank" rel="noopener">'
 + label + 'でこの作品を見る</a></div>';
 }
+var FANZA_IMG_IDS = {
+"オホ顔ポリスのアレやコレ":"d_702829",
+"巨尻学生のアレやコレ":"d_702828",
+"拘束囚人のアレやコレ":"d_702825",
+"オホ顔教師のアレやコレ":"d_702824",
+"オホ顔メイドのアレやコレ":"d_695767",
+"淫乱バニーのアレやコレ":"d_695796",
+"言いなりポリスのアレやコレ":"d_702817",
+"淫乱ドクターのアレやコレ":"d_702808",
+"オホ顔スチュワーデスのアレやコレ":"d_702806",
+"言いなり巫女のアレやコレ":"d_702800"
+};
+function fanzaImgId(w){
+var m = (w.url || "").match(/cid=(d_\d+)/);
+if (m) return m[1];
+if (w.links) for (var i=0;i<w.links.length;i++){
+var lm = (w.links[i].url || "").match(/cid=(d_\d+)/);
+if (lm) return lm[1];
+}
+return FANZA_IMG_IDS[w.title] || null;
+}
 var GALLERIES = [];
 function workCard(side, w, badgeHtml, metaHtml, priceHtml){
 var short = w.title.replace("のアレやコレ","");
 /* img未設定の作品は、その名義のイメージ画像を代替表示します（実際の表紙はimgで差し替え可能） */
+var fid = fanzaImgId(w);
 var img = w.img || side.defaultImgs[Math.abs(w.hue) % side.defaultImgs.length];
-var isSample = w.sample || !w.img;
+var isSample = fid ? false : (w.sample || !w.img);
 var posY = 12 + (Math.abs(w.hue) % 55);
 /* FANZA風：トップ画像＋サンプル写真。
    実サンプル未設定の間は、その作品のトップ画像（イメージ）の
    切り取り位置を変えた4枚を表示します（他作品の画像は使いません）。
    実画像を入れる場合は samples:["assets/…", …] を作品に追加してください。 */
-var crops = [18, 40, 62, 84];
-var samples = (w.samples && w.samples.length)
-? w.samples.slice(0, 4).map(function(src){ return {src:src, pos:posY};})
+var crops = [12, 32, 52, 72, 90];
+var fanzaCdn = "https://doujin-assets.dmm.co.jp/digital/cg/" + fid + "/" + fid;
+var samples = fid
+? [{src:fanzaCdn+"pl.jpg", pos:50}].concat([1,2,3,4].map(function(n){
+return {src:fanzaCdn+"jp-00"+n+".jpg", pos:20};}))
+: (w.samples && w.samples.length)
+? w.samples.slice(0, 5).map(function(src){ return {src:src, pos:posY};})
 : crops.map(function(pos){ return {src:img, pos:pos};});
 var gid = GALLERIES.length;
 GALLERIES.push({ title:w.title, imgs:samples, sample:isSample });
@@ -505,7 +535,7 @@ return '<button class="thumb" data-thumb="'+gid+'" data-idx="'+i+'" aria-pressed
 + 'aria-label="'+esc(w.title)+'のサンプル'+(i+1)+'をトップ画像に表示">'
 + '<img src="'+src.src+'" alt="" loading="lazy" style="object-position:center '+src.pos+'%"></button>';
 }).join("");
-var cover = '<div class="cover has-img">' + badgeHtml
+var cover = '<div class="cover has-img' + (fid ? " real" : "") + '">' + badgeHtml
 + '<span class="img-tag">トップ画像' + (isSample ? "（イメージ）" : "") + '</span>'
 + '<a class="cover-link" href="'+w.url+'" target="_blank" rel="noopener" aria-label="'+esc(w.title)+'の商品ページを開く">'
 + '<img class="main-img" data-main="'+gid+'" src="'+samples[0].src+'" alt="'+esc(w.title)+'のトップ画像" loading="lazy" style="object-position:center '+samples[0].pos+'%">'
@@ -513,7 +543,7 @@ var cover = '<div class="cover has-img">' + badgeHtml
 + '<span class="ctitle">'+short+'</span></span></a>'
 + '<button class="zoom" data-zoom-gallery="'+gid+'">サンプルを拡大</button></div>'
 + '<div class="thumbs" role="group" aria-label="'+esc(w.title)+'のサンプル写真">' + thumbs + '</div>'
-+ '<div class="sample-row"><span>サンプル写真 ' + samples.length + '枚' + (isSample ? "（イメージ）" : "") + '</span>'
++ '<div class="sample-row"><span>' + (fid ? "トップ画像＋サンプル写真 " + (samples.length-1) + "枚（FANZA）" : "サンプル写真 " + samples.length + "枚（イメージ）") + '</span>'
 + '<button data-zoom-gallery="'+gid+'">大きく見る</button></div>';
 return '<article class="work">' + cover
 + '<div class="work-body"><h3><a href="'+w.url+'" target="_blank" rel="noopener">'+w.title+'</a></h3>'
@@ -597,7 +627,7 @@ document.getElementById("lightbox-img").src = src.src;
 document.getElementById("lightbox-img").style.objectPosition = "center " + src.pos + "%";
 document.getElementById("lightbox-img").alt = lbGallery.title + " サンプル" + (lbIndex+1);
 document.getElementById("lightbox-cap").textContent = lbGallery.title
-+ (lbIndex === 0 ? "（トップ画像" : "（サンプル写真")
++ (lbIndex === 0 ? "（トップ画像" : "（サンプル写真" + lbIndex)
 + (lbGallery.sample ? "・イメージ表示。実際の画像は商品ページでご確認ください）" : "）");
 document.getElementById("lightbox-count").textContent = (lbIndex+1) + " / " + lbGallery.imgs.length;
 }
