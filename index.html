@@ -139,10 +139,14 @@ border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .logo{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
 .logo span{color:var(--pink2)}
-.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{text-decoration:none;color:var(--sub);font-size:.9rem;font-weight:600;
-padding:10px 12px;border-radius:999px}
-.nav nav a:hover{color:var(--ink);background:var(--card2)}
+.nav nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:700;
+padding:10px 16px;border-radius:999px;background:#fff;
+border:2px solid var(--violet);box-shadow:0 2px 8px rgba(60,35,110,.12);
+min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+transition:background .15s,color .15s,border-color .15s}
+.nav nav a:hover,.nav nav a:active,.nav nav a:focus-visible{
+color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));border-color:transparent;outline:none}
 .r18{font-size:.72rem;font-weight:800;color:var(--pink2);border:1.5px solid var(--pink);
 border-radius:6px;padding:2px 7px}
 
@@ -295,7 +299,9 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 .cover .ctitle{font-size:.98rem}
 .work-body{padding:12px}
 .price .now{font-size:1.12rem}
-.nav nav a{padding:8px 9px;font-size:.84rem}
+.nav{justify-content:center}
+.nav nav{margin-left:0;justify-content:center;width:100%}
+.nav nav a{padding:10px 14px;font-size:.88rem;flex:1 1 auto;white-space:nowrap}
 .hero img{height:min(26vh,220px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-card{transition:none}.tab-arrows span{animation:none}}
