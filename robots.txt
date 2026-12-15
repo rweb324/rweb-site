@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rweb324.github.io/rweb-site/sitemap.xml
