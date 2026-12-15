@@ -157,6 +157,13 @@ padding:22px;text-decoration:none;display:block;transition:border-color.15s,tran
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .link-card p{color:var(--sub);font-size:.88rem;margin:.5em 0 0}
 .link-card .go{color:var(--pink2);font-weight:700;font-size:.88rem;margin-top:12px;display:inline-block}
+.insta-card{margin-bottom:16px}
+.insta-card:hover{transform:none}
+.insta-handle{font-size:clamp(1.5rem,5vw,2rem);font-weight:900;margin:.15em 0 0;word-break:break-all}
+.insta-handle span{background:linear-gradient(90deg,var(--pink2),#c4b5fd);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.insta-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.insta-actions .btn{flex:1;min-width:180px}
 
 .about{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);
 border-radius:24px;padding:30px}
@@ -284,6 +291,15 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 <div class="wrap">
 <div class="sec-head"><span class="en">SNS / POSTS</span><h2>SNS・投稿サイト</h2></div>
 <p class="sec-note">新作のお知らせやサンプル投稿はこちらから。</p>
+<div class="link-card insta-card">
+<span class="name"><span class="dot" style="background:#e1306c"></span>Instagram</span>
+<p class="insta-handle" id="insta-handle"><span>@rwebou1</span></p>
+<p>@rwebou1〜@rwebou25 の25アカウントから、開くたびにランダムで1つ表示しています。最新投稿は各アカウントのプロフィールで確認できます。</p>
+<div class="insta-actions">
+<a class="btn btn-primary" id="insta-link" href="https://www.instagram.com/rwebou1/" target="_blank" rel="noopener">このアカウントを見る</a>
+<button class="btn btn-ghost" id="insta-reroll" type="button">別のアカウントを見る</button>
+</div>
+</div>
 <div class="link-grid" id="sns-grid"></div>
 </div>
 </section>
@@ -367,8 +383,6 @@ desc:"rweb324のイラスト投稿・新作サンプルはこちら。"},
 desc:"AIイラスト投稿サイト。rweb324名義で投稿中。"},
 { name:"X（旧Twitter）", color:"#e7e9ea", url:"https://twitter.com/rweb0324",
 desc:"@rweb0324。新作・セールのお知らせ。"},
-{ name:"Instagram", color:"#e1306c", url:"https://www.instagram.com/rweb324",
-desc:"@rweb324。イラスト投稿はこちら。"},
 { name:"lit.link", color:"#2dd4bf", url:"https://lit.link/rweb0324",
 desc:"各SNS・連絡先まとめ。リクエスト受付もこちら。"}
 ],
@@ -616,6 +630,18 @@ currentFilter = btn.dataset.filter;
 renderSale();
 });
 renderSide("3d");
+
+/* ---------- Instagram：@rwebou1〜@rwebou25 からランダム表示 ---------- */
+var instaCurrent = 0;
+function pickInsta(){
+var n;
+do { n = Math.floor(Math.random() * 25) + 1; } while (n === instaCurrent);
+instaCurrent = n;
+document.getElementById("insta-handle").innerHTML = "<span>@rwebou" + n + "</span>";
+document.getElementById("insta-link").href = "https://www.instagram.com/rwebou" + n + "/";
+}
+pickInsta();
+document.getElementById("insta-reroll").addEventListener("click", pickInsta);
 
 /* ---------- サンプル写真ギャラリー（ライトボックス） ---------- */
 var lightbox = document.getElementById("lightbox");
