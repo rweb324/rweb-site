@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0a14">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <!-- ===== 検索エンジン向け設定（SEO） =====
 公開URL: https://rweb324.github.io/rweb-site/
 canonical / OGP / 構造化データのURLはこの公開URLを正としています。
@@ -98,9 +98,10 @@ robots.txt に「Sitemap: https://rweb324.github.io/rweb-site/sitemap.xml」を�
 <link rel="icon" href="data:,">
 <style>
 :root{
---bg:#0d0a14; --bg2:#161022; --card:#1c1430; --card2:#241a3e;
---ink:#f4eefc; --sub:#b9a8d9; --line:#372a55;
---pink:#ff3d8a; --pink2:#ff7ab0; --violet:#8b5cf6; --gold:#ffc94d; --teal:#2dd4bf;
+--bg:#ffffff; --bg2:#f6f4fb; --card:#ffffff; --card2:#f1edfa;
+--ink:#211636; --sub:#5c4f7d; --line:#e0d8f0;
+--pink:#ef2f7d; --pink2:#d81b6a; --violet:#7c3aed; --gold:#a86a00; --teal:#0f766e;
+--shadow:0 2px 14px rgba(60,35,110,.08);
 --radius:18px;
 }
 *{box-sizing:border-box}
@@ -117,10 +118,10 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 
 /* ---------- 年齢確認 ---------- */
-#gate{position:fixed;inset:0;z-index:100;background:rgba(8,5,16,.96);backdrop-filter:blur(8px);
+#gate{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
 display:flex;align-items:center;justify-content:center;padding:20px}
 #gate[hidden]{display:none}
-.gate-card{max-width:440px;width:100%;text-align:center;background:var(--card);
+.gate-card{max-width:440px;width:100%;text-align:center;background:var(--card);box-shadow:0 12px 40px rgba(60,35,110,.16);
 border:1px solid var(--line);border-radius:24px;padding:36px 28px}
 .gate-badge{display:inline-block;border:2px solid var(--pink);color:var(--pink2);
 font-weight:800;border-radius:999px;padding:4px 16px;letter-spacing:.15em;margin-bottom:14px}
@@ -133,7 +134,7 @@ border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;borde
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--sub)}
 
 /* ---------- ヘッダー / ヒーロー ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(13,10,20,.88);backdrop-filter:blur(10px);
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
 border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .logo{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
@@ -148,11 +149,11 @@ border-radius:6px;padding:2px 7px}
 .hero{position:relative;overflow:hidden}
 .hero img{width:100%;height:min(28vh,240px);object-fit:cover;object-position:center 25%}
 .hero::after{content:"";position:absolute;inset:0;
-background:linear-gradient(180deg,rgba(13,10,20,.15),rgba(13,10,20,.55) 60%,var(--bg))}
+background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.55) 82%,var(--bg))}
 /* ---------- 二次元 / 三次元タブ ---------- */
 .side-tabs{background:var(--bg);border-bottom:1px solid var(--line)}
 .side-tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;padding-bottom:12px}
-.side-tab{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--sub);
+.side-tab{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:16px;color:var(--sub);
 padding:12px 10px;text-align:center;line-height:1.35}
 .side-tab b{display:block;font-size:1.15rem;color:var(--ink)}
 .side-tab small{font-size:.78rem}
@@ -173,7 +174,7 @@ section{padding:52px 0 8px}
 
 /* ---------- 作品カード ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;align-items:start}
-.work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+.work{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:var(--radius);
 overflow:hidden;display:flex;flex-direction:column}
 .cover{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;
 padding:16px;position:relative;color:#fff;overflow:hidden}
@@ -192,9 +193,9 @@ padding:16px;position:relative;color:#fff;overflow:hidden}
 .cover .zoom{position:absolute;right:10px;bottom:10px;background:rgba(13,10,20,.72);color:#fff;
 border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:700}
 .badge{position:absolute;top:12px;left:12px;z-index:2;font-weight:900;font-size:.82rem;
-border-radius:999px;padding:4px 12px;color:#1a0b12;background:var(--gold)}
+border-radius:999px;padding:4px 12px;color:#1a0b12;background:#ffc94d}
 .badge.new{background:var(--pink);color:#fff}
-.badge.off{background:var(--gold)}
+.badge.off{background:#ffc94d}
 .img-tag{position:absolute;top:12px;right:12px;z-index:2;background:rgba(13,10,20,.72);color:#fff;
 border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700}
 .work-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
@@ -233,7 +234,7 @@ color:#fff;border-color:transparent}
 
 /* ---------- ストア / SNS ---------- */
 .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.link-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+.link-card{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:var(--radius);
 padding:22px;text-decoration:none;display:block;transition:border-color.15s,transform.15s}
 .link-card:hover{border-color:var(--pink);transform:translateY(-2px)}
 .link-card .name{font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:10px}
@@ -243,13 +244,13 @@ padding:22px;text-decoration:none;display:block;transition:border-color.15s,tran
 .insta-card{margin-bottom:16px}
 .insta-card:hover{transform:none}
 .insta-handle{font-size:clamp(1.5rem,5vw,2rem);font-weight:900;margin:.15em 0 0;word-break:break-all}
-.insta-handle span{background:linear-gradient(90deg,var(--pink2),#c4b5fd);
+.insta-handle span{background:linear-gradient(90deg,var(--pink2),var(--violet));
 -webkit-background-clip:text;background-clip:text;color:transparent}
 .insta-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .insta-actions .btn{flex:1;min-width:180px}
 /* 最新投稿カード（Instagram / pixiv / ちちぷい） */
 .latest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px}
-.latest-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.latest-card{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .latest-card .latest-img{display:block;aspect-ratio:5/3;overflow:hidden;background:var(--card2);position:relative}
 .latest-card .latest-img img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .latest-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:linear-gradient(150deg,#f9ce34,#ee2a7b 55%,#6228d7)}
@@ -263,7 +264,7 @@ padding:22px;text-decoration:none;display:block;transition:border-color.15s,tran
 .latest-body .insta-actions{margin-top:auto;padding-top:10px}
 .latest-body .insta-actions .btn{min-width:0;padding:11px 14px;font-size:.9rem}
 
-.about{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);
+.about{background:linear-gradient(135deg,var(--card2),var(--card));box-shadow:var(--shadow);border:1px solid var(--line);
 border-radius:24px;padding:30px}
 .about h2{margin-top:0}
 .about p{color:var(--sub)}
@@ -277,7 +278,7 @@ footer .wrap{display:grid;gap:8px}
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 #lightbox[hidden]{display:none}
 #lightbox img{width:min(94vw,560px);height:min(72vh,700px);object-fit:contain;border-radius:16px}
-#lightbox figcaption{color:var(--sub);font-size:.9rem;text-align:center}
+#lightbox figcaption{color:#e8e2f5;font-size:.9rem;text-align:center}
 #lightbox .close{background:var(--card2);color:var(--ink);border:1px solid var(--line);
 border-radius:999px;padding:10px 26px;font-weight:700}
 
@@ -530,7 +531,7 @@ desc:"BOOTHショップはこちら。二次元作品はこちらで販売中。
 ],
 sns:[
 /* pixiv・ちちぷいは上の最新投稿カードで表示しています */
-{ name:"X（旧Twitter）", color:"#e7e9ea", url:"https://twitter.com/rweb0324",
+{ name:"X（旧Twitter）", color:"#14171a", url:"https://twitter.com/rweb0324",
 desc:"@rweb0324。新作・セールのお知らせ。"},
 { name:"lit.link", color:"#2dd4bf", url:"https://lit.link/rweb0324",
 desc:"各SNS・連絡先まとめ。リクエスト受付もこちら。"}
@@ -589,7 +590,7 @@ desc:"三次元・Rweb333名義の作品一覧。動画作品もこちらで販�
 sns:[
 { name:"lit.link", color:"#2dd4bf", url:"https://lit.link/rweb0324",
 desc:"各SNS・連絡先まとめ。リクエスト受付もこちら。"},
-{ name:"X（旧Twitter）", color:"#e7e9ea", url:"https://twitter.com/rweb0324",
+{ name:"X（旧Twitter）", color:"#14171a", url:"https://twitter.com/rweb0324",
 desc:"@rweb0324。新作・セールのお知らせ。"}
 /* Fantia / Ci-en / YouTube のURLが決まったらここに追加してください */
 ],
