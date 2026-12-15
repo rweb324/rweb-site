@@ -136,17 +136,35 @@ border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;borde
 /* ---------- ヘッダー / ヒーロー ---------- */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
 border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0 16px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
 .logo span{color:var(--pink2)}
-.nav nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:700;
-padding:10px 16px;border-radius:999px;background:#fff;
-border:2px solid var(--violet);box-shadow:0 2px 8px rgba(60,35,110,.12);
+.nav nav{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:#3b1d7a;font-size:.92rem;font-weight:800;
+padding:10px 18px;border-radius:999px;
+background:linear-gradient(180deg,#ffffff 0%,#f4efff 42%,#ded1ff 78%,#cbb6ff 100%);
+border:2px solid #6d28d9;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(109,40,217,.18),
+0 6px 0 #4c1d95,0 10px 16px rgba(60,35,110,.28);
+text-shadow:0 1px 0 rgba(255,255,255,.9);
 min-height:44px;display:inline-flex;align-items:center;justify-content:center;
-transition:background .15s,color .15s,border-color .15s}
-.nav nav a:hover,.nav nav a:active,.nav nav a:focus-visible{
-color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));border-color:transparent;outline:none}
+transform:translateY(0);
+transition:transform .08s ease,box-shadow .08s ease,background .15s,color .15s,border-color .15s}
+.nav nav a:hover{
+color:#fff;text-shadow:0 1px 2px rgba(60,10,90,.45);
+background:linear-gradient(180deg,#ff7ab0 0%,var(--pink) 42%,#c026d3 78%,var(--violet) 100%);
+border-color:#7e22ce;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(60,10,90,.28),
+0 7px 0 #4c1d95,0 12px 18px rgba(60,35,110,.32);
+transform:translateY(-1px)}
+.nav nav a:active{
+color:#fff;text-shadow:0 1px 2px rgba(60,10,90,.45);
+background:linear-gradient(180deg,var(--violet) 0%,#c026d3 55%,var(--pink) 100%);
+border-color:#4c1d95;
+box-shadow:inset 0 3px 8px rgba(40,5,70,.45),inset 0 -1px 0 rgba(255,255,255,.25),
+0 1px 0 #4c1d95,0 3px 6px rgba(60,35,110,.25);
+transform:translateY(5px)}
+.nav nav a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .r18{font-size:.72rem;font-weight:800;color:var(--pink2);border:1.5px solid var(--pink);
 border-radius:6px;padding:2px 7px}
 
@@ -299,12 +317,12 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 .cover .ctitle{font-size:.98rem}
 .work-body{padding:12px}
 .price .now{font-size:1.12rem}
-.nav{justify-content:center}
-.nav nav{margin-left:0;justify-content:center;width:100%}
+.nav{justify-content:center;padding-bottom:18px}
+.nav nav{margin-left:0;justify-content:center;width:100%;gap:10px 8px}
 .nav nav a{padding:10px 14px;font-size:.88rem;flex:1 1 auto;white-space:nowrap}
 .hero img{height:min(26vh,220px)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-card{transition:none}.tab-arrows span{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-card,.nav nav a{transition:none}.tab-arrows span{animation:none}}
 </style>
 </head>
 <body>
