@@ -308,21 +308,21 @@ border-radius:999px;padding:10px 26px;font-weight:700}
 /* ---------- セクション色分け（背景は白のまま） ----------
 新作=ピンク / セール中=アンバー / 販売ストア=ティール / SNS・投稿サイト=バイオレット
 スクロールするたび、淡い色の枠と見出し色で今どの部分か分かります。 */
-#new{--sec:#ef2f7d;--sec-dark:#b3125a;--sec-soft:#fff0f6;--sec-line:#f6a8c6;--sec-shadow:rgba(239,47,125,.14)}
-#sale{--sec:#d97706;--sec-dark:#92400e;--sec-soft:#fff6e0;--sec-line:#efc169;--sec-shadow:rgba(217,119,6,.16)}
-#stores{--sec:#0f766e;--sec-dark:#0b5952;--sec-soft:#e6f5f2;--sec-line:#8fd0c7;--sec-shadow:rgba(15,118,110,.15)}
-#sns{--sec:#7c3aed;--sec-dark:#5b21b6;--sec-soft:#f3efff;--sec-line:#c4aef5;--sec-shadow:rgba(124,58,237,.15)}
+#new{--sec:#e6005c;--sec-dark:#8f0f47;--sec-soft:#ffe0ec;--sec-line:#ec407a;--sec-shadow:rgba(230,0,92,.28)}
+#sale{--sec:#ef6c00;--sec-dark:#7c2d00;--sec-soft:#ffe8c2;--sec-line:#ff9800;--sec-shadow:rgba(239,108,0,.30)}
+#stores{--sec:#00796b;--sec-dark:#004d40;--sec-soft:#d2efe9;--sec-line:#26a69a;--sec-shadow:rgba(0,121,107,.28)}
+#sns{--sec:#673ab7;--sec-dark:#311b92;--sec-soft:#e3d5ff;--sec-line:#9575cd;--sec-shadow:rgba(103,58,183,.30)}
 #new,#sale,#stores,#sns{padding:38px 14px 10px;scroll-margin-top:104px}
 #new>.wrap,#sale>.wrap,#stores>.wrap,#sns>.wrap{
 background:var(--sec-soft);
-border:2px solid var(--sec-line);
-border-top:10px solid var(--sec);
+border:3px solid var(--sec-line);
+border-top:16px solid var(--sec);
 border-radius:28px;
 padding:30px 24px 32px;
-box-shadow:0 10px 28px var(--sec-shadow)}
+box-shadow:0 12px 32px var(--sec-shadow)}
 #new .sec-head,#sale .sec-head,#stores .sec-head,#sns .sec-head{
 align-items:center;padding-bottom:16px;margin-bottom:24px;
-border-bottom:3px solid var(--sec-line)}
+border-bottom:4px solid var(--sec)}
 #new .sec-head h2,#sale .sec-head h2,#stores .sec-head h2,#sns .sec-head h2{color:var(--sec-dark)}
 #new .sec-head .en,#sale .sec-head .en,#stores .sec-head .en,#sns .sec-head .en{
 color:#fff;background:var(--sec);border-radius:999px;
@@ -344,10 +344,10 @@ background:linear-gradient(90deg,var(--sec),var(--sec-dark));color:#fff;border-c
 #sns .btn-primary{background:linear-gradient(90deg,var(--sec),var(--sec-dark))}
 #sns .btn-ghost{border-color:var(--sec-line);color:var(--sec-dark);background:#fff}
 /* 上のナビボタンもセクションと同じ色にする */
-.nav nav a:nth-child(1){--nav:#ef2f7d;--nav-dark:#8f0f47;--nav-soft:#ffe3ef}
-.nav nav a:nth-child(2){--nav:#d97706;--nav-dark:#7c3f06;--nav-soft:#ffedc2}
-.nav nav a:nth-child(3){--nav:#0f766e;--nav-dark:#074f49;--nav-soft:#d3efe9}
-.nav nav a:nth-child(4){--nav:#7c3aed;--nav-dark:#4c1d95;--nav-soft:#e9deff}
+.nav nav a:nth-child(1){--nav:#e6005c;--nav-dark:#8f0f47;--nav-soft:#ffc2d9}
+.nav nav a:nth-child(2){--nav:#ef6c00;--nav-dark:#7c2d00;--nav-soft:#ffdc9e}
+.nav nav a:nth-child(3){--nav:#00796b;--nav-dark:#004d40;--nav-soft:#a7e3da}
+.nav nav a:nth-child(4){--nav:#673ab7;--nav-dark:#311b92;--nav-soft:#d1bfff}
 .nav nav a{color:var(--nav-dark);border-color:var(--nav);
 background:linear-gradient(180deg,#ffffff 0%,var(--nav-soft) 55%,#ffffff 130%);
 box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.08),
