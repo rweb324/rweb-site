@@ -304,6 +304,66 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 #lightbox .close{background:var(--card2);color:var(--ink);border:1px solid var(--line);
 border-radius:999px;padding:10px 26px;font-weight:700}
 
+/* ---------- セクション色分け（背景は白のまま） ----------
+新作=ピンク / セール中=アンバー / 販売ストア=ティール / SNS・投稿サイト=バイオレット
+スクロールするたび、淡い色の枠と見出し色で今どの部分か分かります。 */
+#new{--sec:#ef2f7d;--sec-dark:#b3125a;--sec-soft:#fff0f6;--sec-line:#f6a8c6;--sec-shadow:rgba(239,47,125,.14)}
+#sale{--sec:#d97706;--sec-dark:#92400e;--sec-soft:#fff6e0;--sec-line:#efc169;--sec-shadow:rgba(217,119,6,.16)}
+#stores{--sec:#0f766e;--sec-dark:#0b5952;--sec-soft:#e6f5f2;--sec-line:#8fd0c7;--sec-shadow:rgba(15,118,110,.15)}
+#sns{--sec:#7c3aed;--sec-dark:#5b21b6;--sec-soft:#f3efff;--sec-line:#c4aef5;--sec-shadow:rgba(124,58,237,.15)}
+#new,#sale,#stores,#sns{padding:38px 14px 10px;scroll-margin-top:104px}
+#new>.wrap,#sale>.wrap,#stores>.wrap,#sns>.wrap{
+background:var(--sec-soft);
+border:2px solid var(--sec-line);
+border-top:10px solid var(--sec);
+border-radius:28px;
+padding:30px 24px 32px;
+box-shadow:0 10px 28px var(--sec-shadow)}
+#new .sec-head,#sale .sec-head,#stores .sec-head,#sns .sec-head{
+align-items:center;padding-bottom:16px;margin-bottom:24px;
+border-bottom:3px solid var(--sec-line)}
+#new .sec-head h2,#sale .sec-head h2,#stores .sec-head h2,#sns .sec-head h2{color:var(--sec-dark)}
+#new .sec-head .en,#sale .sec-head .en,#stores .sec-head .en,#sns .sec-head .en{
+color:#fff;background:var(--sec);border-radius:999px;
+padding:6px 14px;letter-spacing:.18em;box-shadow:0 4px 10px var(--sec-shadow)}
+/* 中のカード・ボタンも同じ色でそろえる */
+#new .work,#sale .work,#stores .link-card,#sns .link-card,#sns .latest-card{
+border-color:var(--sec-line);box-shadow:0 4px 16px var(--sec-shadow)}
+#new .store-btns a.main,#sale .store-btns a.main{
+background:linear-gradient(90deg,var(--sec),var(--sec-dark))}
+#new .store-btns a:hover,#sale .store-btns a:hover{border-color:var(--sec)}
+#new .work h3 a:hover,#sale .work h3 a:hover{color:var(--sec-dark)}
+#new .thumb[aria-pressed="true"],#sale .thumb[aria-pressed="true"]{border-color:var(--sec)}
+#sale .filters button{border-color:var(--sec-line);color:var(--sec-dark);background:#fff}
+#sale .filters button[aria-pressed="true"]{
+background:linear-gradient(90deg,var(--sec),var(--sec-dark));color:#fff;border-color:transparent}
+#sale .price .off-rate{color:var(--sec-dark)}
+#stores .link-card:hover,#sns .link-card:hover{border-color:var(--sec)}
+#stores .link-card .go,#sns .link-card .go{color:var(--sec-dark)}
+#sns .btn-primary{background:linear-gradient(90deg,var(--sec),var(--sec-dark))}
+#sns .btn-ghost{border-color:var(--sec-line);color:var(--sec-dark);background:#fff}
+/* 上のナビボタンもセクションと同じ色にする */
+.nav nav a:nth-child(1){--nav:#ef2f7d;--nav-dark:#8f0f47;--nav-soft:#ffe3ef}
+.nav nav a:nth-child(2){--nav:#d97706;--nav-dark:#7c3f06;--nav-soft:#ffedc2}
+.nav nav a:nth-child(3){--nav:#0f766e;--nav-dark:#074f49;--nav-soft:#d3efe9}
+.nav nav a:nth-child(4){--nav:#7c3aed;--nav-dark:#4c1d95;--nav-soft:#e9deff}
+.nav nav a{color:var(--nav-dark);border-color:var(--nav);
+background:linear-gradient(180deg,#ffffff 0%,var(--nav-soft) 55%,#ffffff 130%);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.08),
+0 6px 0 var(--nav-dark),0 10px 16px rgba(60,35,110,.22)}
+.nav nav a:hover{background:linear-gradient(180deg,var(--nav) 0%,var(--nav-dark) 100%);
+border-color:var(--nav-dark);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),
+0 7px 0 var(--nav-dark),0 12px 18px rgba(60,35,110,.28)}
+.nav nav a:active{background:linear-gradient(180deg,var(--nav-dark) 0%,var(--nav) 100%);
+border-color:var(--nav-dark);
+box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 0 var(--nav-dark),0 3px 6px rgba(60,35,110,.25)}
+.nav nav a:focus-visible{outline-color:var(--nav)}
+@media (max-width:560px){
+#new,#sale,#stores,#sns{padding:26px 10px 6px;scroll-margin-top:150px}
+#new>.wrap,#sale>.wrap,#stores>.wrap,#sns>.wrap{padding:22px 14px 24px;border-radius:22px}
+#new .sec-head,#sale .sec-head,#stores .sec-head,#sns .sec-head{gap:8px 10px;margin-bottom:18px}
+}
 @media (max-width:560px){
 .grid{grid-template-columns:1fr 1fr;gap:12px}
 .badge{top:8px;left:8px;font-size:.7rem;padding:3px 9px}
