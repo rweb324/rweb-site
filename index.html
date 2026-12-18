@@ -171,15 +171,24 @@ transform:translateY(5px)}
 border-radius:6px;padding:2px 7px}
 
 .hero{position:relative;overflow:hidden}
-.hero img{width:100%;height:min(28vh,240px);object-fit:cover;object-position:center 25%}
-.hero::after{content:"";position:absolute;inset:0;
+.hero img{width:100%;height:min(28vh,240px);object-fit:cover;object-position:center 25%;
+position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;
 background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.55) 82%,var(--bg))}
-/* 三次元のヒーロー画像は縦長（1080×2160）で顔が上部約8〜21%にあるため、
-   三次元を選んだときだけ表示位置を上寄せ（heroPos: center 8%）にします。
-   高さは二次元と同じ（通常 min(28vh,240px)、スマホ幅 min(26vh,220px)）に
-   そろえ、横に広い画面でも縦の切り取りで顔が切れないよう
-   表示幅に上限を付けて中央寄せにします */
-.hero.side-3d img{max-width:620px;margin:0 auto}
+/* 三次元のヒーロー画像は縦長（1080×2160）で、顔は上部約8〜21%、
+   腰は約50〜55%にあります。二次元と同じ高さ（通常 min(28vh,240px)、
+   スマホ幅 min(26vh,220px)）のまま頭頂部から腰辺りまで見せるため、
+   三次元を選んだときだけ表示幅を高さの0.88倍に狭めて中央寄せにし
+   （縦方向に画像の約57%が見えます）、表示位置は上寄せ
+   （heroPos: center 8%）にします。左右の余白には同じ画像をぼかした
+   背景（--hero-bg、JSで現在のheroImgを設定）を敷き、中央の画像の
+   左右端をぼかしてなじませ、横幅いっぱいの雰囲気を保ちます */
+.hero.side-3d::before{content:"";position:absolute;inset:0;z-index:0;
+background-image:var(--hero-bg);background-size:cover;background-position:center 32%;
+filter:blur(34px) saturate(1.25) brightness(.94);transform:scale(1.15)}
+.hero.side-3d img{width:calc(min(28vh,240px)*.88);max-width:88vw;margin:0 auto;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .hero.side-3d::after{background:linear-gradient(180deg,rgba(255,255,255,0) 68%,rgba(255,255,255,.45) 90%,var(--bg))}
 /* ---------- 二次元 / 三次元タブ ---------- */
 .side-tabs{background:var(--bg);border-bottom:1px solid var(--line)}
@@ -389,6 +398,7 @@ box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 0 var(--nav-dark),0 3px 6px rgb
 .nav nav{margin-left:0;justify-content:center;width:100%;gap:10px 8px}
 .nav nav a{padding:10px 14px;font-size:.88rem;flex:1 1 auto;white-space:nowrap}
 .hero img{height:min(26vh,220px)}
+.hero.side-3d img{width:calc(min(26vh,220px)*.88)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-card,.nav nav a{transition:none}.tab-arrows span{animation:none}}
 </style>
@@ -887,6 +897,7 @@ var heroImg = document.getElementById("hero-img");
 heroImg.src = side.heroImg; heroImg.alt = side.heroAlt;
 heroImg.style.objectPosition = side.heroPos || "center 25%";
 heroImg.parentElement.classList.toggle("side-3d", key === "3d");
+heroImg.parentElement.style.setProperty("--hero-bg", 'url("' + side.heroImg + '")');
 document.getElementById("new-title").textContent = side.newTitle + "（" + side.label + "）";
 document.getElementById("new-grid").innerHTML = side.newWorks.map(function(w){
 var price = w.price? '<span class="now">'+yen(w.price)+'</span>'
