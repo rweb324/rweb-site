@@ -175,9 +175,11 @@ border-radius:6px;padding:2px 7px}
 .hero::after{content:"";position:absolute;inset:0;
 background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.55) 82%,var(--bg))}
 /* 三次元のヒーロー画像は縦長（1080×2160）で顔が上部約8〜21%にあるため、
-   三次元を選んだときだけ表示位置を上寄せ（heroPos）にし、横に広い画面でも
-   縦の切り取りで顔が切れないよう表示幅に上限を付けて中央寄せにします */
-.hero.side-3d img{max-width:620px;margin:0 auto;height:clamp(220px,42vw,320px)}
+   三次元を選んだときだけ表示位置を上寄せ（heroPos: center 8%）にします。
+   高さは二次元と同じ（通常 min(28vh,240px)、スマホ幅 min(26vh,220px)）に
+   そろえ、横に広い画面でも縦の切り取りで顔が切れないよう
+   表示幅に上限を付けて中央寄せにします */
+.hero.side-3d img{max-width:620px;margin:0 auto}
 .hero.side-3d::after{background:linear-gradient(180deg,rgba(255,255,255,0) 68%,rgba(255,255,255,.45) 90%,var(--bg))}
 /* ---------- 二次元 / 三次元タブ ---------- */
 .side-tabs{background:var(--bg);border-bottom:1px solid var(--line)}
