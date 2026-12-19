@@ -304,6 +304,14 @@ border-radius:24px;padding:30px}
 
 footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--sub);font-size:.85rem}
 footer .wrap{display:grid;gap:8px}
+.related{margin-bottom:14px}
+.related h2{font-size:1rem;color:var(--ink);margin:0 0 10px}
+.related h3{font-size:.85rem;color:var(--sub);margin:12px 0 6px}
+.related-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.related-links a{display:flex;align-items:center;justify-content:center;text-align:center;
+min-height:44px;padding:8px 10px;background:var(--card2);border:1px solid var(--line);
+border-radius:12px;color:var(--ink);font-weight:700;font-size:.85rem;text-decoration:none}
+@media(min-width:720px){.related-links{grid-template-columns:repeat(4,1fr)}}
 
 /* ---------- 画像拡大（ライトボックス） ---------- */
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,3,10,.94);
@@ -614,6 +622,23 @@ box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 0 var(--nav-dark),0 3px 6px rgb
 
 <footer>
 <div class="wrap">
+<nav class="related" aria-label="関連サイト">
+<h2>関連サイト</h2>
+<h3>公式サイト（別バージョン）</h3>
+<div class="related-links">
+<a href="https://rweb0324.wordpress.com/" target="_blank" rel="noopener">公式サイト WordPress版</a>
+<a href="https://headless-rmzmfjmazxu-rweb324-1407.wix-site-host.com" target="_blank" rel="noopener">公式サイト Wix版</a>
+<a href="https://rweb324-rweb333.jimdofree.com/" target="_blank" rel="noopener">公式サイト Jimdo版</a>
+<a href="https://sites.google.com/view/rweb324" target="_blank" rel="noopener">公式サイト Googleサイト版</a>
+</div>
+<h3>完結漫画おすすめ</h3>
+<div class="related-links">
+<a href="https://mangakanketsu.wordpress.com/" target="_blank" rel="noopener">完結漫画おすすめ WordPress版</a>
+<a href="https://rweb324-kanketsu-manga.jimdofree.com/" target="_blank" rel="noopener">完結漫画おすすめ Jimdo版</a>
+<a href="https://rweb324.wixsite.com/kanketsu" target="_blank" rel="noopener">完結漫画おすすめ Wix版</a>
+<a href="https://sites.google.com/view/rweb324-kanketsu-manga" target="_blank" rel="noopener">完結漫画おすすめ Googleサイト版</a>
+</div>
+</nav>
 <div><strong style="color:var(--ink)">rweb324（二次元）・rweb333（三次元）公式サイト</strong>　<span class="r18">18歳未満閲覧禁止</span></div>
 <div>掲載価格・割引率は2026年12月19日確認時点の情報です。最新の価格・セール期間は各ストアページでご確認ください。</div>
 <div>作品の無断転載・再配布・商用利用は禁止です。登場する人物はすべて成人です。</div>
