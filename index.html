@@ -842,7 +842,7 @@ box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 0 var(--nav-dark),0 3px 6px rgb
 FANZAの商品ページURLを持つ作品は自動でその画像を使います。
 DLsite・デジケットのカードで同名作品がFANZAにもあるものは、
 下の FANZA_IMG_IDS で作品名からFANZAの作品IDを引いています。
-FANZAで確認できなかった作品（オホ顔花嫁）はDLsiteの実画像を
+FANZAで確認できなかった作品（スカトロ女医・オホ顔花嫁）はDLsiteの実画像を
 圧縮したローカル画像（assets/dlsite/{商品ID}_img_main.jpg と
 _img_smp1〜4.jpg）を使い、無い場合はDLsite CDNへフォールバックします。
 ============================================================ */
@@ -876,6 +876,8 @@ desc:"@rweb0324。新作・セールのお知らせ。"},
 desc:"各SNS・連絡先まとめ。リクエスト受付もこちら。"}
 ],
 newWorks:[
+{ title:"スカトロ女医のアレやコレ", price:1760, hue:190,
+store:"DLsite", url:dlsite("RJ01759285")},
 { title:"スカトロ巫女のアレやコレ", date:"2026-11-03", price:2090, hue:355,
 store:"FANZA同人（rweb324）", url:fanza("d_702830")},
 { title:"オホ顔ポリスのアレやコレ", date:"2026-11-01", price:1870, kind:"CG集", hue:225,
@@ -991,6 +993,7 @@ var FANZA_IMG_IDS = {
 };
 /* FANZAで確認できなかった作品はDLsiteの実画像（商品ID）を使います */
 var DLSITE_IMG_IDS = {
+"スカトロ女医のアレやコレ":"RJ01759285",
 "オホ顔花嫁のアレやコレ":"RJ01560692"
 };
 function dlsiteImgId(w){
