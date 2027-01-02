@@ -11,15 +11,19 @@ jobs:
         run: |
           pip install -q pillow
           python3 - <<'PY'
-          import re,os,io,urllib.request
+          import os,io,urllib.request
           from PIL import Image
-          s=open('index.html',encoding='utf-8').read()
+          posts={'rwebou1':'DhreDKUoX15','rwebou4':'DhreJ3cjLuE','rwebou5':'DhreFyUo4Hn','rwebou6':'DhreF4aIhX6','rweb00324':'DhrarojIHKf','rweb3244':'DhrruMLvu9j'}
           os.makedirs('insta-tmp',exist_ok=True)
-          for user in ['rwebou1','rwebou4','rwebou5','rwebou6','rweb00324','rweb3244']:
-              m=re.search(re.escape(user)+r':\{img:"([^"]+)"',s)
-              assert m,user
-              req=urllib.request.Request(m.group(1),headers={'User-Agent':'Mozilla/5.0'})
-              data=urllib.request.urlopen(req).read()
+          for user,pid in posts.items():
+              data=None
+              for kind in ('p','reel'):
+                  url='https://www.instagram.com/'+kind+'/'+pid+'/media/?size=l'
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                      data=urllib.request.urlopen(req).read();print(user,kind,len(data));break
+                  except Exception as e: print(user,kind,'ERR',e)
+              if not data: continue
               im=Image.open(io.BytesIO(data)).convert('RGB')
               im.thumbnail((360,640))
               im.save('insta-tmp/'+user+'.jpg',quality=82)
