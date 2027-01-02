@@ -14,15 +14,15 @@ jobs:
           import re, pathlib
           p = pathlib.Path("index.html")
           s = p.read_text()
-          old_url = "https://www.chichi-pui.com/posts/acdeeaab-c40b-4bdf-a9e9-5c5dcd6d9e48/"
+          old_url = "https://www.chichi-pui.com/posts/acdeeaab-07fb-4466-843b-0637bf28aa4d/"
           new_url = "https://www.chichi-pui.com/posts/7a23c252-a404-4cad-a3c2-4134fa87332f/"
-          assert s.count(old_url) >= 1
+          assert s.count(old_url) >= 1, s.count(old_url)
           s = s.replace(old_url, new_url)
           old_title = "無職転生/ギレーヌ・デドルディア/ナース"
           assert old_title in s
           s = s.replace(old_title, "魔法少女まどか☆マギカ/暁美ほむら")
-          assert "2026年12月22日投稿" in s
-          s = s.replace("2026年12月22日投稿", "2027年1月2日投稿", 1)
+          assert "2026年12月22日" in s
+          s = s.replace("2026年12月22日", "2027年1月2日", 1)
           s = s.replace('datetime="2026-12-22"', 'datetime="2027-01-02"', 1)
           pat = re.compile(r'<img\b[^>]*alt="ちちぷい最新投稿[^"]*"[^>]*>')
           m = pat.search(s)
