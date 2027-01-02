@@ -9,33 +9,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: |
           python3 - <<'PY'
-          import re, pathlib
+          import re, pathlib, subprocess
+          old = subprocess.check_output(["git", "show", "a2ca6a0:index.html"]).decode()
           p = pathlib.Path("index.html")
           s = p.read_text()
-          old_url = "https://www.chichi-pui.com/posts/acdeeaab-07fb-4466-843b-0637bf28aa4d/"
-          new_url = "https://www.chichi-pui.com/posts/7a23c252-a404-4cad-a3c2-4134fa87332f/"
-          assert s.count(old_url) >= 1, s.count(old_url)
-          s = s.replace(old_url, new_url)
-          old_title = "無職転生/ギレーヌ・デドルディア/ナース"
-          assert old_title in s
-          s = s.replace(old_title, "魔法少女まどか☆マギカ/暁美ほむら")
-          assert "2026年12月22日" in s
-          s = s.replace("2026年12月22日", "2027年1月2日", 1)
-          s = s.replace('datetime="2026-12-22"', 'datetime="2027-01-02"', 1)
-          pat = re.compile(r'<img\b[^>]*alt="ちちぷい最新投稿[^"]*"[^>]*>')
-          m = pat.search(s)
-          assert m, "chichi img not found"
-          tag = m.group(0)
-          newtag = re.sub(r'src="[^"]*"', 'src="chichi-pui-latest.jpg"', tag, count=1)
-          assert newtag != tag
-          s = s[:m.start()] + newtag + s[m.end():]
+          def revert_first(needle_old, needle_new):
+              global s
+              i = old.find(needle_old)
+              if i < 0:
+                  print("not in old", needle_old)
+                  return
+              ctx_old = old[max(0, i-200):i+len(needle_old)+200]
+              ctx_new = ctx_old.replace(needle_old, needle_new, 1)
+              if ctx_new in s and ctx_new != ctx_old:
+                  s = s.replace(ctx_new, ctx_old, 1)
+                  print("reverted", needle_old)
+              else:
+                  print("no revert needed", needle_old)
+          revert_first("2026年12月22日", "2027年1月2日")
+          revert_first('datetime="2026-12-22"', 'datetime="2027-01-02"')
+          pat = re.compile(r'(魔法少女まどか☆マギカ/暁美ほむら.{0,500}?)2026年12月22日', re.S)
+          s2, n = pat.subn(r'\g<1>2027年1月2日', s, count=1)
+          assert n == 1, n
+          s = s2
+          pat2 = re.compile(r'(魔法少女まどか☆マギカ/暁美ほむら.{0,500}?)datetime="2026-12-22"', re.S)
+          s, n2 = pat2.subn(r'\g<1>datetime="2027-01-02"', s, count=1)
+          print("datetime scoped", n2)
           p.write_text(s)
           print("done")
           PY
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add index.html
-          git commit -m "ちちぷい最新投稿を更新"
+          git commit -m "ちちぷい最新投稿の日付を修正"
           git push
