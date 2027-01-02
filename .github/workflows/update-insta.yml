@@ -7,32 +7,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Make small Instagram images
+      - name: Make small rwebou6 image
         run: |
           pip install -q pillow
           python3 - <<'PY'
-          import os,io,urllib.request
+          import os,io,re,html,urllib.request
           from PIL import Image
-          posts={'rwebou1':'DhreDKUoX15','rwebou4':'DhreJ3cjLuE','rwebou5':'DhreFyUo4Hn','rwebou6':'DhreF4aIhX6','rweb00324':'DhrarojIHKf','rweb3244':'DhrruMLvu9j'}
+          H={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u,headers=H)).read()
+          urls=[]
+          s=open('index.html',encoding='utf-8').read()
+          m=re.search(r"rwebou6:\{img:\"([^\"]+)\"",s)
+          if m: urls.append(m.group(1))
+          for page in ['https://www.instagram.com/p/DhreF4aIhX6/embed/','https://www.instagram.com/rwebou6/']:
+              try:
+                  t=get(page).decode('utf-8','ignore')
+                  print(page,len(t))
+                  for u in re.findall(r'https://scontent[^"\\ ]+?\.jpg[^"\\ ]*',t):
+                      urls.append(html.unescape(u).replace('\\u0026','&'))
+              except Exception as e: print(page,'ERR',e)
+          print('candidates',len(urls))
           os.makedirs('insta-tmp',exist_ok=True)
-          for user,pid in posts.items():
-              data=None
-              for kind in ('p','reel'):
-                  url='https://www.instagram.com/'+kind+'/'+pid+'/media/?size=l'
-                  try:
-                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-                      data=urllib.request.urlopen(req).read();print(user,kind,len(data));break
-                  except Exception as e: print(user,kind,'ERR',e)
-              if not data: continue
-              im=Image.open(io.BytesIO(data)).convert('RGB')
-              im.thumbnail((360,640))
-              im.save('insta-tmp/'+user+'.jpg',quality=82)
-              print(user,im.size,os.path.getsize('insta-tmp/'+user+'.jpg'))
+          for u in urls:
+              try:
+                  data=get(u);im=Image.open(io.BytesIO(data)).convert('RGB')
+                  print('ok',im.size,len(data))
+                  if im.width<200: continue
+                  im.thumbnail((360,640));im.save('insta-tmp/rwebou6.jpg',quality=82);break
+              except Exception as e: print('ERR',e)
           PY
       - name: Commit
         run: |
           git config user.name rweb324
           git config user.email rweb324@users.noreply.github.com
           git add insta-tmp
-          git commit -m "Add small Instagram images 2027-01-02" || exit 0
+          git commit -m "Add small rwebou6 image 2027-01-02" || exit 0
           git push
