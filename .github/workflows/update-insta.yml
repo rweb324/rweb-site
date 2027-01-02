@@ -1,0 +1,37 @@
+name: update-insta
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace Instagram latest entries
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          data={
+          'rwebou1':('p','DhreDKUoX15'),
+          'rwebou4':('p','DhreJ3cjLuE'),
+          'rwebou5':('p','DhreFyUo4Hn'),
+          'rwebou6':('p','DhreF4aIhX6'),
+          'rweb00324':('reel','DhrarojIHKf'),
+          'rweb3244':('reel','DhrruMLvu9j'),
+          }
+          for user,(kind,code) in data.items():
+              pat=re.compile(re.escape(user)+r':\{img:"[^"]+", date:"[^"]+", url:"https://www.instagram.com/'+re.escape(user)+r'/(?:p|reel)/[^"]+/"\}')
+              repl=user+':{img:"https://www.instagram.com/'+kind+'/'+code+'/media/?size=l", date:"2027\u5e741\u67082\u65e5", url:"https://www.instagram.com/'+user+'/'+kind+'/'+code+'/"}'
+              s,n=pat.subn(repl,s,count=1)
+              print(user,n)
+              assert n==1
+          open('index.html','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name rweb324
+          git config user.email rweb324@users.noreply.github.com
+          git add index.html
+          git commit -m "Update Instagram latest posts 2027-01-02 15:00 check"
+          git push
