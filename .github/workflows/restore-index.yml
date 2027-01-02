@@ -1,0 +1,28 @@
+name: restore-index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Restore index.html from branch
+        run: |
+          git config user.name "rweb324"
+          git config user.email "actions@github.com"
+          git checkout origin/restore-instagram-seiga-hikari -- index.html
+          grep -q DhreDKUoX15 index.html
+          grep -q DhreJ3cjLuE index.html
+          grep -q DhreFyUo4Hn index.html
+          grep -q DhreF4aIhX6 index.html
+          grep -q DhrarojIHKf index.html
+          grep -q DhrruMLvu9j index.html
+          grep -q im11924574 index.html
+          git add index.html
+          git commit -m "Restore Instagram latest and update seiga Hikari"
+          git push origin main
