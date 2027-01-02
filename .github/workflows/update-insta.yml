@@ -7,23 +7,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace Instagram latest entries
+      - name: Fix Instagram image URLs
         run: |
           python3 - <<'PY'
           import re
           s=open('index.html',encoding='utf-8').read()
-          data={
-          'rwebou1':('p','DhreDKUoX15'),
-          'rwebou4':('p','DhreJ3cjLuE'),
-          'rwebou5':('p','DhreFyUo4Hn'),
-          'rwebou6':('p','DhreF4aIhX6'),
-          'rweb00324':('reel','DhrarojIHKf'),
-          'rweb3244':('reel','DhrruMLvu9j'),
+          imgs={
+          'rwebou1':'https://scontent-nrt1-1.cdninstagram.com/v/t51.82787-15/985192565_18117602720300348_4555741739916716953_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=a7RPNGVEbKYQ7kNvwGDS6Mm&_nc_oc=AdqZfU85YGKR5TjxIyz5cUutp49R5Ufc6K-XS3c4Ny__UFW17omIGXXvLUPt-k7UjlKanjGOtmZkOUCccaaVd3eF&_nc_zt=23&_nc_ht=scontent-nrt1-1.cdninstagram.com&_nc_gid=WXYm0zP2D85uaPEG6i1I6Q&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbRR-_iZd_Fl7APT85RRRLAeq3iNhH-bLyhGTgFG-jYYA&oe=6B3E7F7A',
+          'rwebou4':'https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/961427036_18118749497243552_1866627786865104212_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=2NcNPxdEqTgQ7kNvwHuDb58&_nc_oc=AdrL_TT_FRtZVcd2MrAAVY3GDISXgPMZPHouRZd4gGWYFksfd_RgVx6E1oa0kKFwyeIxFAJv4WhwTTZ8oZAZ2KK_&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=rN1FU-Q8x0wHenlTVka2ig&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYdyF7O9Z0PoP7iZ-9lKgD4FkbLPMV1u2H_uWB1LswmkA&oe=6B3E6D6F',
+          'rwebou5':'https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/985193328_18109327694462005_7424422013324147966_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BWSDHgy6bswQ7kNvwFkNpxk&_nc_oc=AdpFxnJFqtUN5uS4Elyq6hG-_8wKxA9H6HddOlkur_KdxTYm2NL-MrpcVZ5p5e9Swdqy23P-XS5NRzKztUY94dHs&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=VBvVyD7TjISpy-7rmbf_1A&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYG8T_CitmHkwftd5dGIBZ0pqkf-YOeIKmD71bFHwuXjg&oe=6B3E79CF',
+          'rwebou6':'https://scontent-nrt1-2.cdninstagram.com/v/t51.82787-15/985233009_18106589351489275_3009581394886251380_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=oxeD7hXL5EYQ7kNvwG9EKiE&_nc_oc=AdodgoqFX4SuTAaMsme0T50xkicyQeeOxfpz1-ToLXdx-91d4XGt1N5H4BnUBaUo8VriHVqlWq-YKjVkwC3SZYMl&_nc_zt=23&_nc_ht=scontent-nrt1-2.cdninstagram.com&_nc_gid=KlBHkgLdSGio59tKed_p2w&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbrfnixpbrbq2m28h_qt2jeleTUDLmlcScEoocKSt57XA&oe=6B3E533B',
+          'rweb00324':'https://scontent-nrt6-1.cdninstagram.com/v/t51.71878-15/985193278_2569875216868696_3465487546150510956_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=PASJWnbY1sUQ7kNvwGT-gT9&_nc_oc=AdoiGXIs8yZPcj4yjq_Qmgu8zB-Lci7W3rurQu0rNMPTQnB4_yWb_lMEybtMBCh3uvI6AMd88mQNlLQFeXxSsRUQ&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=SkvgswwbNiUcHrMdpn-41Q&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUKAAAA&oh=00_AQas2M19Pim0O1lnWlM_JhPCYDhIravB4b6r_hJqM4oIgg&oe=6B3E6A9F',
+          'rweb3244':'https://scontent-nrt1-3.cdninstagram.com/v/t51.82787-15/966535063_18003477218860813_2052899928496119786_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=zBP6IVvRyNYQ7kNvwE8RCPO&_nc_oc=AdofSY0etZY2eIES_J8tLarBw2X4CqldJjShjLSZ1no7z7m5JAh_vaM_djssj50pS5IxScyN50pjtP1sjZiCPQz3&_nc_zt=23&_nc_ht=scontent-nrt1-3.cdninstagram.com&_nc_gid=KMX_rcT3jO26r8DQJ_CI4g&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQYdL8lfj-hb1BAhqqiD-C3b3Am4DPEZJaR9YQ5OLOD04A&oe=6B3E6FDA',
           }
-          for user,(kind,code) in data.items():
-              pat=re.compile(re.escape(user)+r':\{img:"[^"]+", date:"[^"]+", url:"https://www.instagram.com/'+re.escape(user)+r'/(?:p|reel)/[^"]+/"\}')
-              repl=user+':{img:"https://www.instagram.com/'+kind+'/'+code+'/media/?size=l", date:"2027\u5e741\u67082\u65e5", url:"https://www.instagram.com/'+user+'/'+kind+'/'+code+'/"}'
-              s,n=pat.subn(repl,s,count=1)
+          for user,img in imgs.items():
+              pat=re.compile(re.escape(user)+r':\{img:"[^"]+"')
+              s,n=pat.subn(user+':{img:"'+img+'"',s,count=1)
               print(user,n)
               assert n==1
           open('index.html','w',encoding='utf-8').write(s)
@@ -33,5 +32,5 @@ jobs:
           git config user.name rweb324
           git config user.email rweb324@users.noreply.github.com
           git add index.html
-          git commit -m "Update Instagram latest posts 2027-01-02 15:00 check"
+          git commit -m "Fix Instagram image URLs 2027-01-02"
           git push
