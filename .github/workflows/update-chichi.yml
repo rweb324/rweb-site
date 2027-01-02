@@ -1,0 +1,41 @@
+name: update-chichi
+on:
+  push:
+    paths: [".github/workflows/update-chichi.yml"]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("index.html")
+          s = p.read_text()
+          old_url = "https://www.chichi-pui.com/posts/acdeeaab-c40b-4bdf-a9e9-5c5dcd6d9e48/"
+          new_url = "https://www.chichi-pui.com/posts/7a23c252-a404-4cad-a3c2-4134fa87332f/"
+          assert s.count(old_url) >= 1
+          s = s.replace(old_url, new_url)
+          old_title = "無職転生/ギレーヌ・デドルディア/ナース"
+          assert old_title in s
+          s = s.replace(old_title, "魔法少女まどか☆マギカ/暁美ほむら")
+          assert "2026年12月22日投稿" in s
+          s = s.replace("2026年12月22日投稿", "2027年1月2日投稿", 1)
+          s = s.replace('datetime="2026-12-22"', 'datetime="2027-01-02"', 1)
+          pat = re.compile(r'<img\b[^>]*alt="ちちぷい最新投稿[^"]*"[^>]*>')
+          m = pat.search(s)
+          assert m, "chichi img not found"
+          tag = m.group(0)
+          newtag = re.sub(r'src="[^"]*"', 'src="chichi-pui-latest.jpg"', tag, count=1)
+          assert newtag != tag
+          s = s[:m.start()] + newtag + s[m.end():]
+          p.write_text(s)
+          print("done")
+          PY
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add index.html
+          git commit -m "ちちぷい最新投稿を更新"
+          git push
